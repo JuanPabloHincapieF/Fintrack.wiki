@@ -1,15 +1,13 @@
-# Cómo guardar datos en Android usando SQLite
- 
 > **Fuente oficial:** [developer.android.com – Guardar datos con SQLite](https://developer.android.com/training/data-storage/sqlite?hl=es-419)
  
 ## ¿Qué es SQLite y para qué sirve en Android?
  
-SQLite es una base de datos que vive directamente dentro de tu app. No necesitas un servidor externo ni conexión a internet. Es perfecta cuando quieres guardar información **estructurada** que se repite, como:
+SQLite es una base de datos que vive directamente dentro de la app. No se necesita un servidor externo ni conexión a internet. Es perfecta cuando se quiere guardar información **estructurada** que se repite, como:
  
 - Listas de contactos
 - Historial de compras
 - Notas o tareas del usuario
-Android guarda esta base de datos en una carpeta privada de tu app, así que otros usuarios y otras apps **no pueden acceder a ella**.
+Android guarda esta base de datos en una carpeta privada de la app, así que otros usuarios y otras apps **no pueden acceder a ella**.
  
 ---
  
@@ -18,7 +16,7 @@ Android guarda esta base de datos en una carpeta privada de tu app, así que otr
 Antes de crear la base de datos, hay que definir cómo se va a organizar. Para eso se usa una **clase contrato**: una clase con constantes que guardan los nombres de las tablas y columnas.
  
 **¿Por qué usar una clase contrato?**  
-Porque si algún día necesitas cambiar el nombre de una columna, solo lo cambias en un lugar y se actualiza en todo el código automáticamente.
+Porque si algún día se necesita cambiar el nombre de una columna, solo lo cambias en un lugar y se actualiza en todo el código automáticamente.
  
 ```kotlin
 object FeedReaderContract {
@@ -30,13 +28,13 @@ object FeedReaderContract {
 }
 ```
  
-Es como el "plano arquitectónico" de tu base de datos.
+Es como el "plano arquitectónico" de la base de datos.
  
 ---
  
 ## Paso 2 – Crear la base de datos con `SQLiteOpenHelper`
  
-Una vez que tienes el esquema, necesitas una clase que se encargue de **crear y mantener** la base de datos. Para eso existe `SQLiteOpenHelper`.
+Una vez que se tiene el esquema, se necesita una clase que se encargue de **crear y mantener** la base de datos. Para eso existe `SQLiteOpenHelper`.
  
 Primero las instrucciones SQL:
  
@@ -51,7 +49,7 @@ private const val SQL_DELETE_ENTRIES =
     "DROP TABLE IF EXISTS ${FeedEntry.TABLE_NAME}"
 ```
  
-Luego creas la clase que hereda de `SQLiteOpenHelper`:
+Luego se crea la clase que hereda de `SQLiteOpenHelper`:
  
 ```kotlin
 class FeedReaderDbHelper(context: Context) :
@@ -73,7 +71,7 @@ class FeedReaderDbHelper(context: Context) :
 }
 ```
  
-Y para usarla en tu Activity o Fragment:
+Y para usarla en Activity o Fragment:
  
 ```kotlin
 val dbHelper = FeedReaderDbHelper(context)
@@ -83,7 +81,7 @@ val dbHelper = FeedReaderDbHelper(context)
  
 ## Paso 3 – Insertar datos (CREATE)
  
-Para agregar una fila nueva a la tabla, usas `ContentValues` (básicamente un mapa de columna → valor) y el método `insert()`.
+Para agregar una fila nueva a la tabla, se usa `ContentValues` (básicamente un mapa de columna → valor) y el método `insert()`.
  
 ```kotlin
 val db = dbHelper.writableDatabase
@@ -102,7 +100,7 @@ val newRowId = db?.insert(FeedEntry.TABLE_NAME, null, values)
  
 ## Paso 4 – Leer datos (READ)
  
-Para consultar datos, usas el método `query()`. Los resultados llegan en un objeto llamado `Cursor`, que funciona como un puntero que recorre fila por fila.
+Para consultar datos, se usa el método `query()`. Los resultados llegan en un objeto llamado `Cursor`, que funciona como un puntero que recorre fila por fila.
  
 ```kotlin
 val db = dbHelper.readableDatabase
@@ -140,7 +138,7 @@ cursor.close()
  
 ## Paso 5 – Actualizar datos (UPDATE)
  
-Usa `update()` para modificar un registro existente, que combina `ContentValues` con una cláusula WHERE.
+Se usa `update()` para modificar un registro existente, que combina `ContentValues` con una cláusula WHERE.
  
 ```kotlin
 val db = dbHelper.writableDatabase
@@ -194,4 +192,4 @@ override fun onDestroy() {
  
 ## Depurar tu base de datos
  
-El SDK de Android trae una herramienta de consola llamada `sqlite3` que te permite explorar el contenido de tus tablas directamente desde la terminal con `adb shell`. Muy útil para verificar que los datos se están guardando correctamente durante el desarrollo.
+El SDK de Android trae una herramienta de consola llamada `sqlite3` qu permite explorar el contenido de tus tablas directamente desde la terminal con `adb shell`. Muy útil para verificar que los datos se están guardando correctamente durante el desarrollo.
